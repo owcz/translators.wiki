@@ -5,7 +5,7 @@
 '(//h3/a[@rel="author"])[1]'
 ```
 
-* When you want to identify an element by class, though that class title is sometimes accompanied by others
+* For all divs with the class `field-name-title-field`, even when other class elements sometimes appear with it
 ```js
 '//div[contains(concat(" ", normalize-space(@class), " "), " field-name-title-field ")]/div/div/a'
 ```
