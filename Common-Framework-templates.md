@@ -1,8 +1,13 @@
-## General
+## General XPath
 
 * When you only want to catch the first instance of the Xpath (for instance, when a page has infinite scroll or repeated instances)—note the `(...)[1]` format:
 ```js
-FW.Xpath('(//h3/a[@rel="author"])[1]').text().cleanAuthor("author"),
+'(//h3/a[@rel="author"])[1]'
+```
+
+* When you want to identify an element by class, though that class title is sometimes accompanied by others
+```js
+'//div[contains(concat(" ", normalize-space(@class), " "), " field-name-title-field ")]/div/div/a'
 ```
 
 ## Dates
