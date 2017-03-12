@@ -1,3 +1,10 @@
+## General
+
+* When you only want to catch the first instance of the Xpath (for instance, when a page has infinite scroll or repeated instances)—note the `(...)[1]` format:
+```js
+FW.Xpath('(//h3/a[@rel="author"])[1]').text().cleanAuthor("author"),
+```
+
 ## Dates
 
 * `03/02/16 10:35 am` => `2017-03-02, 10:35 pm`
