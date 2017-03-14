@@ -1,3 +1,5 @@
+* [List of `itemType` options](http://aurimasv.github.io/z2csl/typeMap.xml)
+
 ## General XPath
 
 * When you only want to catch the first instance of the Xpath (for instance, when a page has infinite scroll or repeated instances)—note the `(...)[1]` format:
