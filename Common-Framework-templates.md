@@ -24,8 +24,8 @@ FW.Xpath('//span[@class="date-meta"]').text().replace(/(\d{2})\/(\d{2})\/(\d{2})
 ```js
 hooks : { "scraperDone": function  (item,doc,url) {
 	if (item.creators[0].lastName == "ARTnews") {
-		item.creators[0].lastName = "The Editors of ARTnews"; // write the desired name to lastName
 		delete item.creators[0].firstName;                    // remove the firstName param
+		item.creators[0].lastName = "The Editors of ARTnews"; // write the desired name to lastName
 		item.creators[0].fieldMode = 1;                       // change to single-field mode
 	}
 }}
