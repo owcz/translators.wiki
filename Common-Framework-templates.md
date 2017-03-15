@@ -43,3 +43,18 @@ hooks : { "scraperDone": function  (item,doc, url) {
 	}
 }}
 ```
+
+* If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
+```javascript
+hooks : { "scraperDone": function  (item,doc,url) {
+	// for book reviews: pull reviewedAuthor and tag with book title
+	var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
+	if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
+		subheadExists = subheadExists[0]["innerText"];
+		var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
+			// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+		item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
+		item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
+	}
+}}
+```
