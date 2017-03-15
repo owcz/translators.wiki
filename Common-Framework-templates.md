@@ -58,3 +58,13 @@ hooks : { "scraperDone": function  (item,doc,url) {
 	}
 }}
 ```
+
+* Replace a field when it incorrectly stores an object instead of a string
+```js
+hooks : { "scraperDone": function  (item,doc,url) {
+	if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
+		item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
+            // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+	}
+}}
+```
