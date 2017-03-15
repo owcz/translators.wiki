@@ -1,4 +1,4 @@
-* [List of `itemType` options](http://aurimasv.github.io/z2csl/typeMap.xml)
+* [List of `itemType` options](http://aurimasv.github.io/z2csl/typeMap.xml) (also see [aliases in documentation](https://www.zotero.org/support/dev/citation_styles/csl_0.8.1_syntax#item_types))
 
 ## General XPath
 
