@@ -68,3 +68,18 @@ hooks : { "scraperDone": function  (item,doc,url) {
 	}
 }}
 ```
+
+* Convert title to title case
+```js
+hooks : { "scraperDone": function  (item,doc,url) {
+	// convert reviewed book from all caps to title case
+	item.title = function(item.title){ // modified from http://stackoverflow.com/a/4171093/879266
+	    glue = ['of', 'for', 'and', 'by'];
+	    return str.toLowerCase().replace(/(\w)(\w*)/g, function(_, i, r){
+	        var j = i.toUpperCase() + (r != null ? r : "");
+	        return (glue.indexOf(j.toLowerCase())<0)?j:j.toLowerCase();
+	    });
+	};
+}}
+});
+```
