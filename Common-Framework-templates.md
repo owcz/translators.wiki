@@ -3,12 +3,12 @@
 ## General XPath
 
 * When you only want to catch the first instance of the Xpath (for instance, when a page has infinite scroll or repeated instances)—note the `(...)[1]` format:
-```js
+```css
 '(//h3/a[@rel="author"])[1]'
 ```
 
 * For all divs with the class `field-name-title-field`, even when other class elements sometimes appear with it
-```js
+```css
 '//div[contains(concat(" ", normalize-space(@class), " "), " field-name-title-field ")]/div/div/a'
 ```
 
@@ -72,14 +72,7 @@ hooks : { "scraperDone": function  (item,doc,url) {
 * Convert title to title case
 ```js
 hooks : { "scraperDone": function  (item,doc,url) {
-	// convert reviewed book from all caps to title case
-	item.title = function(item.title){ // modified from http://stackoverflow.com/a/4171093/879266
-	    glue = ['of', 'for', 'and', 'by'];
-	    return str.toLowerCase().replace(/(\w)(\w*)/g, function(_, i, r){
-	        var j = i.toUpperCase() + (r != null ? r : "");
-	        return (glue.indexOf(j.toLowerCase())<0)?j:j.toLowerCase();
-	    });
-	};
+	// Process title
+	item.title = Zotero.Utilities.capitalizeTitle(item.title.toLowerCase(),true);
 }}
-});
 ```
