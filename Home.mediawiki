@@ -1,1 +1,1 @@
-[[Common Framework templates]]
+[[Fixes for common translator situations]]
