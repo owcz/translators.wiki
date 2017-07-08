@@ -45,75 +45,75 @@
 
 * If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
 ```javascript
-	// for book reviews: pull reviewedAuthor and tag with book title
-	var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
-	if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
-		subheadExists = subheadExists[0]["innerText"];
-		var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
-			// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
-		item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
-		item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
-	}
+// for book reviews: pull reviewedAuthor and tag with book title
+var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
+if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
+	subheadExists = subheadExists[0]["innerText"];
+	var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
+		// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+	item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
+	item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
+}
 ```
 
 * Replace a field when it incorrectly stores an object instead of a string
 ```js
-	if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
-		item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
+if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
+	item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
             // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
-	}
+}
 ```
 
 ## Titles
 
 * Convert title to title case
 ```js
-	// Process title
-	item.title = Zotero.Utilities.capitalizeTitle(item.title.toLowerCase(),true);
+// Process title
+item.title = Zotero.Utilities.capitalizeTitle(item.title.toLowerCase(),true);
 ```
 
 * Convert title/tags to proper capitalization when the site outputs all caps
 ```js
-		if (item.title == item.title.toUpperCase())
-				item.title = ZU.capitalizeTitle(item.title, true);
-		var allcaps = false;
-		for (i=0; i < item.tags.length; i++) {
-			if (item.tags[i] == item.tags[i].toUpperCase())
-				allcaps = true;
-		}
-		if (allcaps) {
-			for (i=0; i < item.tags.length; i++) {
-				item.tags[i] = ZU.capitalizeTitle(item.tags[i], true);
-			}
-		}
+if (item.title == item.title.toUpperCase())
+		item.title = ZU.capitalizeTitle(item.title, true);
+var allcaps = false;
+for (i=0; i < item.tags.length; i++) {
+	if (item.tags[i] == item.tags[i].toUpperCase())
+		allcaps = true;
+}
+if (allcaps) {
+	for (i=0; i < item.tags.length; i++) {
+		item.tags[i] = ZU.capitalizeTitle(item.tags[i], true);
+	}
+}
 ```
 
 ## Attachments
 
 * When your link to a PDF is actually an HTML page that needs to be scraped to get an authenticated PDF URL
 ```js
-		if (pdfurl) {
-			ZU.processDocuments(pdfurl, 
-				function(pdfDoc) {
-					authenticatedPDFURL = pdfDoc.getElementById('archivePDF').src;
-					if (authenticatedPDFURL) {
-						item.attachments.push({
-							title: "NYTimes Archive PDF",
-							mimeType: 'application/pdf',
-							url: authenticatedPDFURL
-						});
-					} else {
-						Z.debug("Could not find authenticated PDF URL");
-						item.complete();
-					}
-				},
-				function() {
-					Z.debug("PDF retrieved: "+authenticatedPDFURL);
-					item.complete();
-				}
-			);
-		} else {
-			Z.debug("Not attempting PDF retrieval");
+if (pdfurl) {
+	ZU.processDocuments(pdfurl, 
+		function(pdfDoc) {
+			authenticatedPDFURL = pdfDoc.getElementById('archivePDF').src;
+			if (authenticatedPDFURL) {
+				item.attachments.push({
+					title: "NYTimes Archive PDF",
+					mimeType: 'application/pdf',
+					url: authenticatedPDFURL
+				});
+			} else {
+				Z.debug("Could not find authenticated PDF URL");
+				item.complete();
+			}
+		},
+		function() {
+			Z.debug("PDF retrieved: "+authenticatedPDFURL);
 			item.complete();
 		}
+	);
+} else {
+	Z.debug("Not attempting PDF retrieval");
+	item.complete();
+}
 ```
