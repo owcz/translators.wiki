@@ -17,37 +17,34 @@
 
 * `03/02/16 10:35 am` => `2017-03-02, 10:35 pm`
 ```js
-FW.Xpath('//span[@class="date-meta"]').text().replace(/(\d{2})\/(\d{2})\/(\d{2})/, "20$3-$1-$2,"), 
+...Xpath('//span[@class="date-meta"]').text().replace(/(\d{2})\/(\d{2})\/(\d{2})/, "20$3-$1-$2,"), 
 // put a comma between the ymd date and time or else Zotero will only detect the time
 ```
 
-## Hooks
+## Authors
 
 * Change "ARTnews, The Editors of" (double-field) to "The Editors of ARTnews" (single-field author)
 ```js
-hooks : { "scraperDone": function  (item,doc,url) {
 	if (item.creators[0].lastName == "ARTnews") {
 		delete item.creators[0].firstName;                    // remove the firstName param
 		item.creators[0].lastName = "The Editors of ARTnews"; // write the desired name to lastName
 		item.creators[0].fieldMode = 1;                       // change to single-field mode
 	}
-}}
 ```
 
 * When some pages of a site do not put the author byline in the same place, detect when the `creators` field is empty, and point to second-rate (backup) author metadata
 ```js
-hooks : { "scraperDone": function  (item,doc, url) {
 	if (typeof item.creators !== 'undefined' && item.creators.length == 0) {
 		var authorMetadata = Zotero.Utilities.xpath(doc, '//meta[@property="author"]/@content');
                     // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
 		item.creators.push(Zotero.Utilities.cleanAuthor(authorMetadata[0]["value"], "author"));
 	}
-}}
 ```
+
+## General
 
 * If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
 ```javascript
-hooks : { "scraperDone": function  (item,doc,url) {
 	// for book reviews: pull reviewedAuthor and tag with book title
 	var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
 	if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
@@ -57,23 +54,66 @@ hooks : { "scraperDone": function  (item,doc,url) {
 		item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
 		item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
 	}
-}}
 ```
 
 * Replace a field when it incorrectly stores an object instead of a string
 ```js
-hooks : { "scraperDone": function  (item,doc,url) {
 	if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
 		item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
             // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
 	}
-}}
 ```
+
+## Titles
 
 * Convert title to title case
 ```js
-hooks : { "scraperDone": function  (item,doc,url) {
 	// Process title
 	item.title = Zotero.Utilities.capitalizeTitle(item.title.toLowerCase(),true);
-}}
+```
+
+* Convert title/tags to proper capitalization when the site outputs all caps
+```js
+		if (item.title == item.title.toUpperCase())
+				item.title = ZU.capitalizeTitle(item.title, true);
+		var allcaps = false;
+		for (i=0; i < item.tags.length; i++) {
+			if (item.tags[i] == item.tags[i].toUpperCase())
+				allcaps = true;
+		}
+		if (allcaps) {
+			for (i=0; i < item.tags.length; i++) {
+				item.tags[i] = ZU.capitalizeTitle(item.tags[i], true);
+			}
+		}
+```
+
+## Attachments
+
+* When your link to a PDF is actually an HTML page that needs to be scraped to get an authenticated PDF URL
+```js
+		if (pdfurl) {
+			ZU.processDocuments(pdfurl, 
+				function(pdfDoc) {
+					authenticatedPDFURL = pdfDoc.getElementById('archivePDF').src;
+					if (authenticatedPDFURL) {
+						item.attachments.push({
+							title: "NYTimes Archive PDF",
+							mimeType: 'application/pdf',
+							url: authenticatedPDFURL
+						});
+					} else {
+						Z.debug("Could not find authenticated PDF URL");
+						item.complete();
+					}
+				},
+				function() {
+					Z.debug("PDF retrieved: "+authenticatedPDFURL);
+					item.complete();
+				}
+			);
+		} else {
+			Z.debug("Not attempting PDF retrieval");
+			item.complete();
+		}
 ```
