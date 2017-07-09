@@ -76,10 +76,10 @@ item.title = Zotero.Utilities.capitalizeTitle(item.title.toLowerCase(),true);
 ```js
 if (item.title == item.title.toUpperCase())
 		item.title = ZU.capitalizeTitle(item.title, true);
-var allcaps = false;
+var allcaps = true;
 for (i=0; i < item.tags.length; i++) {
-	if (item.tags[i] == item.tags[i].toUpperCase())
-		allcaps = true;
+	if (item.tags[i] != item.tags[i].toUpperCase())
+		allcaps = false;
 }
 if (allcaps) {
 	for (i=0; i < item.tags.length; i++) {
