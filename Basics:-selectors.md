@@ -1,4 +1,5 @@
 https://github.com/zotero/translators/issues/1277
+https://www.w3schools.com/cssref/css_selectors.asp
 
 ```js
 function attr(doc, selector, attr, index) {
