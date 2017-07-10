@@ -80,6 +80,7 @@ var allcaps = true;
 for (i=0; i < item.tags.length; i++) {
 	if (item.tags[i] != item.tags[i].toUpperCase())
 		allcaps = false;
+		break;
 }
 if (allcaps) {
 	for (i=0; i < item.tags.length; i++) {
