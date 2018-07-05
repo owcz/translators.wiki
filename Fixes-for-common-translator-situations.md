@@ -23,6 +23,15 @@
 
 ## Authors
 
+* Wipe authors and try again (when working with Embedded Metadata)
+```js
+	item.creators = []; // reset bad author metadata
+	var authorMetadata = doc.querySelectorAll('a[rel="author"]');
+	for (var author of authorMetadata) {
+		item.creators.push(ZU.cleanAuthor(author.text, "author"));
+	}
+```
+
 * Change "ARTnews, The Editors of" (double-field) to "The Editors of ARTnews" (single-field author)
 ```js
 	if (item.creators[0].lastName == "ARTnews") {
