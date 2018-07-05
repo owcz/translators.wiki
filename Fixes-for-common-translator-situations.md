@@ -1,5 +1,6 @@
 * [List of `itemType` options](http://aurimasv.github.io/z2csl/typeMap.xml) (also see [aliases in documentation](https://www.zotero.org/support/dev/citation_styles/csl_0.8.1_syntax#item_types))
 * See also [Common code blocks](https://github.com/zuphilip/translators/wiki/Common-code-blocks-for-translators) for non-FW translators
+* [Zotero.Utilities](https://www.zotero.org/support/dev/translators/functions) and [search](https://github.com/zotero/zotero/search?q=) for function in the repo
 
 ## General XPath
 
