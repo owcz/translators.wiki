@@ -49,7 +49,7 @@ function scrape(doc, url) {
 		item.language = "en-US";
 		item.creators = []; // reset bad author metadata
 		var authorMetadata = doc.querySelectorAll('a[rel="author"]');
-		for (var author of authorMetadata) {
+		for (let author of authorMetadata) {
 			item.creators.push(ZU.cleanAuthor(author.text, "author"));
 		}
 		item.complete();
