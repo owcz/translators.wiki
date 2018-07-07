@@ -23,4 +23,16 @@ function detectWeb(doc, url) {
 		return "multiple";
 	} else return null;
 }
+
+function detectWeb(doc, url) {
+	var isBlogPost = ZU.xpath(doc,'//*[@id="main"]/article');
+	if (isBlogPost && isBlogPost.length) {
+		return "blogPost";
+	} else if (getSearchResults(doc, true)) {
+		return "multiple";
+	} else {
+		Z.debug('Neither blog post nor multiple');
+	}
+}
+
 ```
