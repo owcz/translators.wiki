@@ -140,11 +140,14 @@ if (pdfurl) {
 
 ## Tags
 
-* Tags from lower case to title case
+* If tag is lower case, convert to title case
 ```js
-if (item.tags) { // convert tags from lower to title case
-	for (let tag in item.tags) { // need "in" for index to write to item.tags
-		item.tags[tag] = item.tags[tag].replace(/\b\w/g, l => l.toUpperCase());
-	}
-}
+		if (item.tags) {											// convert tags from lower to title case
+			for (let tag in item.tags) {							// need "in" for easier write to index
+				if (item.tags[tag] == item.tags[tag].toLowerCase()) {
+					Z.debug(item.tags[tag]);
+					item.tags[tag] = item.tags[tag].replace(/\b\w/g, l => l.toUpperCase());
+				}
+			}
+		}
 ```
