@@ -95,7 +95,7 @@ function doWeb(doc, url) {
 				ZU.processDocuments(articles, scrape);
 			});
 			break;
-		case "blogPost":
+		default:
 			scrape(doc, url);
 			break;
 	}
