@@ -145,7 +145,6 @@ if (pdfurl) {
 		if (item.tags) {											// convert tags from lower to title case
 			for (let tag in item.tags) {							// need "in" for easier write to index
 				if (item.tags[tag] == item.tags[tag].toLowerCase()) {
-					Z.debug(item.tags[tag]);
 					item.tags[tag] = item.tags[tag].replace(/\b\w/g, l => l.toUpperCase());
 				}
 			}
