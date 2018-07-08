@@ -25,6 +25,14 @@ function detectWeb(doc, url) {
 }
 
 function detectWeb(doc, url) {
+	if (/-\d{4,}$/.test(url)) {
+		return "blogPost";
+	} else if (getSearchResults(doc, true)) {
+		return "multiple";
+	}
+}
+
+function detectWeb(doc, url) {
 	if (doc.querySelector('h1.headline')) {
 		return "blogPost";
 	} else if (getSearchResults(doc, true)) {
