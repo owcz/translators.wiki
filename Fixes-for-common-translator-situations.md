@@ -55,6 +55,14 @@ if (typeof item.abstractNote == "object") { // fix site bug in reviews' descript
 	}
 ```
 
+* or single author
+```js
+	var authorMetadata = doc.querySelector('a.post-author__name');
+	if (authorMetadata) {
+		item.creators.push(ZU.cleanAuthor(authorMetadata.text, "author"));
+	}
+```
+
 * Change "ARTnews, The Editors of" (double-field) to "The Editors of ARTnews" (single-field author)
 ```js
 	if (item.creators[0].lastName == "ARTnews") {
