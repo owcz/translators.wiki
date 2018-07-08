@@ -9,7 +9,7 @@ function attr(docOrElem,selector,attr,index){var elem=index?docOrElem.querySelec
 
 	Copyright © 2018 czar
 	http://en.wikipedia.org/wiki/User_talk:Czar
-	
+
 	This file is part of Zotero.
 
 	Zotero is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ function detectWeb(doc, url) {
 		return "blogPost";
 	} else if (getSearchResults(doc, true)) {
 		return "multiple";
-	} else return null;
+	}
 }
 
 
