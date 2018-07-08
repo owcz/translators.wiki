@@ -14,6 +14,28 @@
 '//div[contains(concat(" ", normalize-space(@class), " "), " field-name-title-field ")]/div/div/a'
 ```
 
+* If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
+```javascript
+// for book reviews: pull reviewedAuthor and tag with book title
+var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
+if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
+	subheadExists = subheadExists[0]["innerText"];
+	var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
+		// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+	item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
+	item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
+}
+```
+
+* Replace a field when it incorrectly stores an object instead of a string
+```js
+if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
+	item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
+            // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+}
+```
+
+
 ## Dates
 
 * `03/02/16 10:35 am` => `2017-03-02, 10:35 pm`
@@ -51,28 +73,6 @@
 	}
 ```
 
-## General
-
-* If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
-```javascript
-// for book reviews: pull reviewedAuthor and tag with book title
-var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
-if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
-	subheadExists = subheadExists[0]["innerText"];
-	var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
-		// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
-	item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
-	item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
-}
-```
-
-* Replace a field when it incorrectly stores an object instead of a string
-```js
-if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
-	item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
-            // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
-}
-```
 
 ## Titles
 
@@ -126,5 +126,17 @@ if (pdfurl) {
 } else {
 	Z.debug("Not attempting PDF retrieval");
 	item.complete();
+}
+```
+
+
+## Tags
+
+* Tags from lower case to title case
+```js
+if (item.tags) { // convert tags from lower to title case
+	for (let tag in item.tags) { // need "in" for index to write to item.tags
+		item.tags[tag] = item.tags[tag].replace(/\b\w/g, l => l.toUpperCase());
+	}
 }
 ```
