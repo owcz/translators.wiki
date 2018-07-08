@@ -17,7 +17,7 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects
 
 ```js
 function detectWeb(doc, url) {
-	if (/\d{4}\/\d+\/\d+\/\d+\//.test(url)) {
+	if (/\d{4}\/\d{2}\/\d{2}\//.test(url)) {
 		return "blogPost";
 	} else if (/search\?q=|polygon\.com\/?($|news|reviews|features|guides|videos|movies|tv|comics|podcasts)\/?/.test(url) || getSearchResults(doc, true)) {
 		return "multiple";
