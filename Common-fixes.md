@@ -3,6 +3,10 @@
 * [Zotero.Utilities](https://www.zotero.org/support/dev/translators/functions) and [search](https://github.com/zotero/zotero/search?q=) for function in the repo
 
 
+## Examples
+* WordPress API: RPS https://github.com/zotero/translators/pull/1697
+* Parse JSON-LD: Eurogamer https://github.com/zotero/translators/pull/1696, Artforum https://github.com/zotero/translators/pull/1271
+
 ## Dates
 
 * `03/02/16 10:35 am` => `2017-03-02, 10:35 pm`
