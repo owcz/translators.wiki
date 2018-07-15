@@ -2,39 +2,6 @@
 * See also [Common code blocks](https://github.com/zuphilip/translators/wiki/Common-code-blocks-for-translators) for non-FW translators
 * [Zotero.Utilities](https://www.zotero.org/support/dev/translators/functions) and [search](https://github.com/zotero/zotero/search?q=) for function in the repo
 
-## General XPath
-
-* When you only want to catch the first instance of the Xpath (for instance, when a page has infinite scroll or repeated instances)—note the `(...)[1]` format:
-```css
-'(//h3/a[@rel="author"])[1]'
-```
-
-* For all divs with the class `field-name-title-field`, even when other class elements sometimes appear with it
-```css
-'//div[contains(concat(" ", normalize-space(@class), " "), " field-name-title-field ")]/div/div/a'
-```
-
-* If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
-```javascript
-// for book reviews: pull reviewedAuthor and tag with book title
-var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
-if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
-	subheadExists = subheadExists[0]["innerText"];
-	var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
-		// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
-	item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
-	item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
-}
-```
-
-* Replace a field when it incorrectly stores an object instead of a string
-```js
-if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
-	item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
-            // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
-}
-```
-
 
 ## Dates
 
@@ -149,4 +116,38 @@ if (pdfurl) {
 				}
 			}
 		}
+```
+
+
+## General XPath
+
+* When you only want to catch the first instance of the Xpath (for instance, when a page has infinite scroll or repeated instances)—note the `(...)[1]` format:
+```css
+'(//h3/a[@rel="author"])[1]'
+```
+
+* For all divs with the class `field-name-title-field`, even when other class elements sometimes appear with it
+```css
+'//div[contains(concat(" ", normalize-space(@class), " "), " field-name-title-field ")]/div/div/a'
+```
+
+* If a specific XPath exists (in this case, to `Subhead`), use its metadata to fill some more fields
+```javascript
+// for book reviews: pull reviewedAuthor and tag with book title
+var subheadExists = Zotero.Utilities.xpath(doc, '//div[@class="PubText"]//div[@class="Subhead"]')
+if (Object.keys(subheadExists).length == 1) { // test whether previous XPath was positive
+	subheadExists = subheadExists[0]["innerText"];
+	var reviewedAuthor = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/.*\sby\s(.*)/,'$1');
+		// Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+	item.creators.push(Zotero.Utilities.cleanAuthor(reviewedAuthor, "reviewedAuthor"));
+	item.tags[0] = Zotero.Utilities.xpath(doc, '//div[@class="Subhead"]')[0]["innerText"].replace(/(.*),\sby\s.*/,'$1');
+}
+```
+
+* Replace a field when it incorrectly stores an object instead of a string
+```js
+if (typeof item.abstractNote == "object") { // fix site bug in reviews' descriptions
+	item.abstractNote = Zotero.Utilities.xpath(doc, '//meta[@name="description"]/@content')[0]["value"];
+            // Note that "ZU.xpath" needs to be written out as "Zotero.Utilities.xpath" in FW
+}
 ```
