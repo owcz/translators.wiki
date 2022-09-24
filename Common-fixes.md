@@ -52,6 +52,17 @@
 	}
 ```
 
+* Manually separate authors only separated by a comma and space
+```js
+	for (var author of authorMetadata[1].split(", ") ) {
+		newItem.creators.push(ZU.cleanAuthor(author, "author"));
+	}
+```
+
+* Remove prefix at the start of manual text
+```js
+	authorMetadata[1] = authorMetadata[1].replace("Notice complétée par ","");
+```
 
 ## Titles
 
